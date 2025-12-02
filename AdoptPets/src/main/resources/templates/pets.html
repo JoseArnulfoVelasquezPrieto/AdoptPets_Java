@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mascotas Disponibles</title>
+
+<style>
+    body { background-color: #4CBB17; margin: 0; font-family: Arial, sans-serif; }
+    .home-circle-btn { position: fixed; top: 50px; left: 80px; width: 50px; height: 70px; background-color: #b3e5fc;
+        border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2); z-index: 1000; }
+    .home-circle-btn:hover { background-color: #81d4fa; }
+    .home-circle-btn svg { width: 24px; height: 24px; stroke: #0277bd; stroke-width: 3; fill: none; }
+    .filter-bar-container { text-align: center; margin: 50px 0 50px 0; }
+    .filter-bar { display: inline-flex; justify-content: center; gap: 15px; align-items: center;
+        background: #fff; padding: 15px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .filter-bar select { padding: 10px; border-radius: 8px; border: 1px solid #ccc; width: 160px; }
+    .apply-btn, .clear-btn { color: white; padding: 10px 15px; border-radius: 8px; border: none; cursor: pointer; font-size: 15px; transition: 0.3s; }
+    .apply-btn { background: #4CAF50; }
+    .apply-btn:hover { background: #45a049; }
+    .clear-btn { background: #f44336; }
+    .clear-btn:hover { background: #da190b; }
+    .pet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding: 0 30px 30px 30px; }
+    .pet-card { background: #fff; border-radius: 12px; padding: 0; text-align: center;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .pet-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 12px 12px 0 0; }
+    .pet-info { padding: 15px; flex-grow: 1; }
+    .adopt-btn { width: 100%; padding: 12px 0; border-radius: 0 0 12px 12px; background: #ff9800; color: white;
+        border: none; font-weight: bold; font-size: 16px; cursor: pointer; transition: 0.3s; }
+    .adopt-btn:hover { background: #e68900; }
+</style>
+</head>
+<body>
+
+<button class="home-circle-btn" onclick="window.location.href='/'">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+
+<div class="filter-bar-container">
+    <div class="filter-bar">
+        <select id="especie">
+            <option value="">Especie</option>
+            <option value="Perro">Perro</option>
+            <option value="Gato">Gato</option>
+        </select>
+        <select id="sexo">
+            <option value="">Sexo</option>
+            <option value="Macho">Macho>
+            <option value="Hembra">Hembra</option>
+        </select>
+        <select id="edad">
+            <option value="">Edad</option>
+            <option value="1">1 año</option>
+            <option value="2">2 años</option>
+            <option value="3">3 años</option>
+            <option value="4">4 años</option>
+            <option value="5">5 años</option>
+        </select>
+        <button class="apply-btn" onclick="aplicarFiltro()">Aplicar filtro</button>
+        <button class="clear-btn" onclick="limpiarFiltro()">Limpiar filtro</button>
+    </div>
+</div>
+
+<div id="lista-mascotas" class="pet-grid"></div>
+
+<script>
+function aplicarFiltro() {
+    const especie = document.getElementById("especie").value;
+    const sexo = document.getElementById("sexo").value;
+    const edad = document.getElementById("edad").value;
+
+    fetch(`/api/mascotas`)
+        .then(res => res.json())
+        .then(data => renderizarMascotas(data))
+        .catch(err => {
+            document.getElementById("lista-mascotas").innerHTML = "<p>Error al cargar mascotas.</p>";
+        });
+}
+
+function limpiarFiltro() {
+    document.getElementById("especie").value = "";
+    document.getElementById("sexo").value = "";
+    document.getElementById("edad").value = "";
+    aplicarFiltro();
+}
+
+function renderizarMascotas(data) {
+    let html = "";
+    if (!data || data.length === 0) {
+        html = "<p>No se encontraron mascotas.</p>";
+    } else {
+        data.forEach(pet => {
+            html += `
+                <div class="pet-card">
+                    <img src="${pet.imageUrl}" alt="${pet.nombre}">
+
+                    <div class="pet-info">
+                        <h3>${pet.nombre}</h3>
+                        <p><strong>Especie:</strong> ${pet.especie}</p>
+                        <p><strong>Raza:</strong> ${pet.raza}</p>
+                        <p><strong>Edad:</strong> ${pet.edad}</p>
+                        <p><strong>Sexo:</strong> ${pet.sexo}</p>
+                    </div>
+
+                    <button class="adopt-btn"
+                        onclick="window.location.href='adopcion.html?animalId=${pet.id}'">
+                        Adoptar
+                    </button>
+                </div>
+            `;
+        });
+    }
+
+    document.getElementById("lista-mascotas").innerHTML = html;
+}
+
+window.addEventListener('DOMContentLoaded', aplicarFiltro);
+</script>
+
+</body>
+</html>

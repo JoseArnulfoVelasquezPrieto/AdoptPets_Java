@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Filtro de Mascotas</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        .filtro-box {
+            background: #f2f2f2;
+            padding: 15px;
+            border-radius: 10px;
+            width: 350px;
+            margin-bottom: 20px;
+        }
+
+        select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .mascotas-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .card {
+            padding: 15px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            margin: 0;
+            margin-bottom: 10px;
+        }
+
+        .card p { margin: 3px 0; }
+    </style>
+</head>
+<body>
+
+<h1>🐾 Filtrar Mascotas</h1>
+
+<div class="filtro-box">
+    <label>Especie</label>
+    <select id="especie">
+        <option value="">Todas</option>
+        <option value="perro">Perro</option>
+        <option value="gato">Gato</option>
+    </select>
+
+    <label>Sexo</label>
+    <select id="sexo">
+        <option value="">Todos</option>
+        <option value="macho">Macho</option>
+        <option value="hembra">Hembra</option>
+    </select>
+
+    <button onclick="filtrarMascotas()">Filtrar</button>
+</div>
+
+<h2>Resultados</h2>
+
+<div id="mascotas" class="mascotas-container"></div>
+
+<script src="/js/filtro.js"></script>
+</body>
+</html>

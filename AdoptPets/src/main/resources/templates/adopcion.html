@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario de Adopción</title>
+<style>
+    body { margin:0; font-family: Arial, sans-serif; background-color:#4CBB17; display:flex; justify-content:center; align-items:flex-start; min-height:100vh; padding-top:50px; }
+    .adoption-form-container { background:#fff; border-radius:15px; padding:30px; width:90%; max-width:600px; box-shadow:0 6px 15px rgba(0,0,0,0.2); }
+    h2 { text-align:center; color:#333; }
+    .pet-info { background:#f1f1f1; padding:15px; border-radius:12px; margin-bottom:20px; text-align:center; }
+    .pet-info img { width:100%; max-height:250px; object-fit:cover; border-radius:12px; margin-bottom:10px; }
+    form label { display:block; margin-bottom:5px; font-weight:bold; color:#333; }
+    form input, form select, form textarea { width:100%; padding:10px; margin-bottom:15px; border-radius:8px; border:1px solid #ccc; font-size:14px; box-sizing:border-box; }
+    form textarea { resize: vertical; height:80px; }
+    .form-buttons { display:flex; justify-content:space-between; gap:10px; }
+    .form-buttons button { padding:12px; border-radius:8px; border:none; cursor:pointer; font-size:15px; font-weight:bold; transition:0.3s; flex:1; }
+    .submit-btn { background:#4CAF50; color:white; }
+    .submit-btn:hover { background:#45a049; }
+    .cancel-btn { background:#f44336; color:white; }
+    .cancel-btn:hover { background:#da190b; }
+</style>
+</head>
+<body>
+
+<div class="adoption-form-container">
+    <h2>Formulario de Adopción</h2>
+    <div class="pet-info" id="pet-info"><p>Cargando información de la mascota...</p></div>
+
+    <form id="adoption-form">
+        <label for="direccion">Dirección / Tipo de vivienda</label>
+        <select id="direccion" required>
+            <option value="">Seleccione</option>
+            <option value="Casa">Casa</option>
+            <option value="Apartamento">Apartamento</option>
+            <option value="Otro">Otro</option>
+        </select>
+
+        <label for="tiempo">Tiempo libre diario para la mascota (horas)</label>
+        <input type="number" id="tiempo" min="0" max="24" required>
+
+        <label for="otras-mascotas">¿Tiene otras mascotas?</label>
+        <select id="otras-mascotas" required>
+            <option value="">Seleccione</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+        </select>
+
+        <label for="motivo">Motivo para adoptar</label>
+        <textarea id="motivo" placeholder="Escriba aquí..." required></textarea>
+
+        <label for="disponibilidad">¿Está disponible para visitas o seguimiento?</label>
+        <select id="disponibilidad" required>
+            <option value="">Seleccione</option>
+            <option value="Sí">Sí</option>
+            <option value="No">No</option>
+        </select>
+
+        <div class="form-buttons">
+            <button type="button" class="submit-btn" onclick="enviarFormulario()">Enviar</button>
+            <button type="button" class="cancel-btn" onclick="cancelarFormulario()">Cancelar</button>
+        </div>
+    </form>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = params.get("animalId");
+
+function cargarMascota(id) {
+    fetch(`/api/mascotas/${id}`)
+        .then(res => res.json())
+        .then(pet => {
+            document.getElementById('pet-info').innerHTML = `
+                <img src="${pet.image_url}" alt="${pet.nombre}">
+                <h3>${pet.nombre}</h3>
+                <p><strong>Especie:</strong> ${pet.especie}</p>
+                <p><strong>Raza:</strong> ${pet.raza}</p>
+                <p><strong>Edad:</strong> ${pet.edad}</p>
+            `;
+        })
+        .catch(() => {
+            document.getElementById('pet-info').innerHTML = "<p>No se pudo cargar la información de la mascota.</p>";
+        });
+}
+
+if (id) cargarMascota(id);
+else document.getElementById('pet-info').innerHTML = "<p>ID de mascota no proporcionado.</p>";
+
+function enviarFormulario() {
+    alert("Su solicitud fue enviada");
+    window.location.href = "pets.html";
+}
+function cancelarFormulario() {
+    window.location.href = "pets.html";
+}
+</script>
+
+</body>
+</html>
